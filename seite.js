@@ -50,6 +50,11 @@
     }
     box.append(el("p", "datum", t.tag + ". " + MONAT), el("h1", "", t.titel), el("p", "interpret", t.interpret));
     if (t.impuls) box.append(el("p", "impuls", t.impuls));
+    (t.links || []).forEach(function (l) {
+      var a = el("a", "verweis", l.text);
+      a.href = l.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      box.append(a);
+    });
     var platz = el("div", "player"), los = el("button", "knopf", "Song hier anhören");
     los.type = "button";
     // Erst nach dem Antippen wird eine Verbindung zu Spotify aufgebaut.

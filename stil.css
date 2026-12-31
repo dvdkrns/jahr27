@@ -77,3 +77,7 @@ ol a[aria-current] { border-color: var(--tinte); box-shadow: 0 0 0 1px var(--tin
 .fehler { margin-top: .6rem; color: var(--erde); font-weight: 600; }
 .fehler:empty { display: none; }
 .knopf:disabled { opacity: .6; cursor: wait; }
+
+/* Links unter dem Impuls */
+.verweis { display: block; width: fit-content; padding: .45rem 0; color: var(--erde); font-size: 1.05rem; text-underline-offset: .2em; }
+.impuls + .verweis { margin-top: .5rem; }
