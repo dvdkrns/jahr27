@@ -39,7 +39,8 @@ h1 { margin: .1rem 0 .2rem; font-size: clamp(1.7rem, 8vw, 2.3rem); line-height: 
 /* Songcover: wie ein Foto mit Klebestreifen, halb auf dem Aquarell */
 .foto { position: absolute; z-index: 1; top: -5.6rem; right: 1.2rem; width: 7.5rem; padding: .4rem .4rem .9rem;
   background: #fffaf1; transform: rotate(var(--dreh)); box-shadow: 0 1px 2px #33231b40, 0 6px 16px #33231b38; }
-.foto img { display: block; width: 100%; aspect-ratio: 1; background: #ead9bf; }
+.ausschnitt { overflow: hidden; background: #ead9bf; }
+.foto img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
 .foto::before { content: ""; position: absolute; top: -.65rem; left: 50%; width: 3.6rem; height: 1.25rem;
   transform: translateX(-50%) rotate(-3deg); background: #e9c98ee0;
   clip-path: polygon(0 0,3% 20%,0 40%,3% 60%,0 80%,3% 100%,97% 100%,100% 80%,97% 60%,100% 40%,97% 20%,100% 0); }

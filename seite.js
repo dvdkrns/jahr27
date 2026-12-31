@@ -38,14 +38,21 @@
     return a;
   }
 
+  // Cover mit breitem leeren Rand: So stark wird das Bild im Fotorahmen vergrößert.
+  // Nach einem Songtausch an einem dieser Tage die Zeile anpassen.
+  var ZOOM = { 24: 2, 26: 1.07, 28: 1.07 };
+
   function offenerTag(t, box) {
     if (cover && t.cover) {
-      var foto = el("div", "foto"), bild = el("img");
+      var foto = el("div", "foto"), rahmen = el("div", "ausschnitt"), bild = el("img"), zoom = ZOOM[t.tag] || 1;
       bild.alt = "";
       bild.onerror = function () { foto.remove(); };
-      bild.src = t.cover;
+      // Stark vergrößerte Cover in der 640-Pixel-Fassung laden, damit sie scharf bleiben.
+      bild.src = zoom >= 1.5 ? t.cover.replace("ab67616d00001e02", "ab67616d0000b273") : t.cover;
+      bild.style.transform = "scale(" + zoom + ")";
       foto.style.setProperty("--dreh", [-3, 2.5, -1.5, 3.5, -2.5, 1.5][t.tag % 6] + "deg");
-      foto.append(bild);
+      rahmen.append(bild);
+      foto.append(rahmen);
       box.append(foto);
     }
     box.append(el("p", "datum", t.tag + ". " + MONAT), el("h1", "", t.titel), el("p", "interpret", t.interpret));
