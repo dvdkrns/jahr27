@@ -68,3 +68,12 @@ ol a[aria-current] { border-color: var(--tinte); box-shadow: 0 0 0 1px var(--tin
   main { width: 100%; padding-top: 12vh; }
   .foto { position: relative; top: 0; right: 0; width: 11rem; margin: 1.6rem 0 1.8rem .4rem; }
 }
+
+/* Passwortfeld */
+.tor { padding-top: 1.1rem; }
+.tor label { display: block; margin-top: .6rem; }
+.tor input { width: 100%; min-height: 3.2rem; margin-top: .6rem; padding: .6rem 1rem; border: 2px solid var(--erde);
+  border-radius: 1.6rem; background: #fffaf2; color: var(--tinte); font: inherit; }
+.fehler { margin-top: .6rem; color: var(--erde); font-weight: 600; }
+.fehler:empty { display: none; }
+.knopf:disabled { opacity: .6; cursor: wait; }
